@@ -12,13 +12,16 @@
 #include "Player.h"
 
 namespace {
-  constexpr double REWARD_HIT_PLAYER = 3.0;
+  constexpr double REWARD_HIT_PLAYER = 4.5;
   constexpr double REWARD_PARRY_SUCCESS = 4.0;
-  constexpr double REWARD_MISSED_ATTACK = -0.5;
-  constexpr double REWARD_INVALID_ACTION = -0.25;
-  constexpr double REWARD_WAS_PARRIED = -2.5;
-  constexpr double REWARD_TAKEN_DAMAGE = -2.0;
-  constexpr double REWARD_DEATH = -6.0;
+  constexpr double REWARD_MISSED_ATTACK = -0.35;
+  constexpr double REWARD_INVALID_ACTION = -0.20;
+  constexpr double REWARD_WAS_PARRIED = -2;
+  constexpr double REWARD_TAKEN_DAMAGE = -1.5;
+  constexpr double REWARD_DEATH = -4.0;
+
+  constexpr double REWARD_APPROACH_OUT_OF_RANGE = 0.15;
+  constexpr double REWARD_RETREAT_OUT_OF_RANGE  = -0.2;
 
   double signedAngleDegrees(QVector2D from, QVector2D to) {
     if (from.isNull() || to.isNull()) return 0.0;
@@ -122,7 +125,8 @@ void Doppel::update(float dt,
   }
 
   const QVector2D toPlayer = player.getPosition() - position;
-  const bool seesPlayer = toPlayer.length() <= GameplayConfig::doppelVisionRange;
+  const float currentDist = toPlayer.length();
+  const bool seesPlayer = currentDist <= GameplayConfig::doppelVisionRange;
 
   if (!seesPlayer) {
     if (wasSeeingPlayer) {
@@ -150,6 +154,16 @@ void Doppel::update(float dt,
     lastPerception = perception;
 
     if (hasActiveAction) {
+      if (currentDist > GameplayConfig::doppel.attackRange) {
+        if (currentAction.type == doppelAction::MOVE_FORWARD ||
+            currentAction.type == doppelAction::ROLL_FORWARD) {
+          pendingReward += REWARD_APPROACH_OUT_OF_RANGE;
+        } else if (currentAction.type == doppelAction::MOVE_AWAY ||
+                   currentAction.type == doppelAction::ROLL_AWAY) {
+          pendingReward += REWARD_RETREAT_OUT_OF_RANGE;
+        }
+      }
+
       brains.applyReward(pendingReward, perception);
       pendingReward = 0.0;
     }
@@ -264,12 +278,12 @@ void Doppel::executeCurrentAction(Player& player, const std::vector<Character*>&
       break;
 
     case doppelAction::ATTACK: {
-      moveVelocity = QVector2D(0.0f, 0.0f);
       const QVector2D toPlayer = player.getPosition() - position;
       const QVector2D dir = toPlayer.isNull() ? getFacingVector() : toPlayer;
       const int playerHpBefore = player.getHp();
 
       if (attack(dir, targets)) {
+        moveVelocity = QVector2D(0.0f, 0.0f);
         if (player.getHp() < playerHpBefore) {
           pendingReward += REWARD_HIT_PLAYER;
         } else if (!canAct()) {
@@ -278,7 +292,7 @@ void Doppel::executeCurrentAction(Player& player, const std::vector<Character*>&
           pendingReward += REWARD_MISSED_ATTACK;
         }
       } else {
-        pendingReward += REWARD_INVALID_ACTION;
+        move(dir);
       }
       break;
     }

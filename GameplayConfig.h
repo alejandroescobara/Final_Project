@@ -15,7 +15,7 @@ inline constexpr float turecoAttachedWait = 1.8f;
 inline constexpr float boneInitialDelay = 1.0f;
 inline constexpr float kickInitialDelay = 4.0f;
 inline constexpr float specialAttackSpacing = 2.5f;
-inline constexpr float playerMeleeCooldown = 0.42f;
+inline constexpr float playerMeleeCooldown = 0.55f;
 inline constexpr float turecoMeleeCooldown = 0.60f;
 
 inline constexpr float turecoKickSpeed = 560.0f;
@@ -81,6 +81,9 @@ inline constexpr int level1RosaryDropChancePercent = 50;
 inline constexpr float level1RosaryDuration = 10.0f;
 inline constexpr float level1RosaryRegenPerSecond = 1.0f;
 
+inline constexpr float planarPlayerAttackSlowDuration = 0.25f;
+inline constexpr float planarPlayerAttackSlowFactor = 0.5f;
+
 struct CharacterStats {
   int baseHp;
   int hpPerLevel;
@@ -122,7 +125,7 @@ inline constexpr CharacterStats errant{
 
 inline constexpr int doppelBaseXp = 45;
 inline constexpr int doppelXpPerLevel = 15;
-inline constexpr float doppelAttackCooldown = 0.65f;
+inline constexpr float doppelAttackCooldown = 0.55f;
 inline constexpr float doppelAttackAngle = 90.0f;
 inline constexpr float doppelVisionRange = 360.0f;
 inline constexpr float doppelDecisionInterval = 0.25f;
@@ -165,7 +168,7 @@ inline constexpr float level1FirstDoppelDelay = 3.0f;
 inline constexpr float level1DoppelRespawnDelay = 2.5f;
 
 inline constexpr float level1DrunkDuration = 30.0f;
-inline constexpr float level1DrunkResponsiveness = 4.0f;
+inline constexpr float level1DrunkResponsiveness = 3.0f;
 } 
 
 

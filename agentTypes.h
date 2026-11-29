@@ -68,8 +68,8 @@ struct VisibleEntity {
   double angleToPlayer;
 
   distanceSector getDistanceSector() const {
-    if (distance <= 60.0)  return distanceSector::SHORT;
-    if (distance <= 180.0) return distanceSector::MEDIUM;
+    if (distance <= 100.0)  return distanceSector::SHORT;
+    if (distance <= 220.0) return distanceSector::MEDIUM;
     return distanceSector::FAR;
   }
 
@@ -81,8 +81,8 @@ struct VisibleEntity {
   }
 
   distanceSector getPlayerDistanceSector() const {
-    if (distanceToPlayer <= 60.0)  return distanceSector::SHORT;
-    if (distanceToPlayer <= 180.0) return distanceSector::MEDIUM;
+    if (distanceToPlayer <= 100.0)  return distanceSector::SHORT;
+    if (distanceToPlayer <= 220.0) return distanceSector::MEDIUM;
     return distanceSector::FAR;
   }
 

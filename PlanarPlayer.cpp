@@ -23,7 +23,8 @@ PlanarPlayer::PlanarPlayer(QVector2D initialPosition)
                    GameplayConfig::parryRecovery,
                    GameplayConfig::parryCooldown,
                    GameplayConfig::parryStunDuration)),
-      xpToNextLevel(GameplayConfig::planarBaseXpToLevel) {
+      xpToNextLevel(GameplayConfig::planarBaseXpToLevel),
+      normalMoveSpeed(GameplayConfig::planarPlayer.baseSpeed) {
   const auto& stats = GameplayConfig::planarPlayer;
 
   setPrimaryAttack(std::make_unique<ArcAttack>(
@@ -32,6 +33,34 @@ PlanarPlayer::PlanarPlayer(QVector2D initialPosition)
       stats.attackRange,
       GameplayConfig::planarPlayerAttackAngle,
       GameplayConfig::meleeKnockback));
+}
+
+void PlanarPlayer::update(float dt, const std::vector<Character*>& worldCharacters) {
+  if (attackSlowTimer > 0.0f && dt > 0.0f) {
+    attackSlowTimer = std::max(0.0f, attackSlowTimer - dt);
+    if (attackSlowTimer == 0.0f) {
+      syncMoveSpeed();
+    }
+  }
+
+  Player::update(dt, worldCharacters);
+}
+
+bool PlanarPlayer::executeRoll(QVector2D dir) {
+  if (Player::executeRoll(dir)) {
+    if (attackSlowTimer > 0.0f) {
+      attackSlowTimer = 0.0f;
+      syncMoveSpeed();
+    }
+    return true;
+  }
+  return false;
+}
+
+void PlanarPlayer::startAttackSlow() {
+  attackSlowTimer = GameplayConfig::planarPlayerAttackSlowDuration;
+  syncMoveSpeed();
+  moveVelocity *= GameplayConfig::planarPlayerAttackSlowFactor;
 }
 
 bool PlanarPlayer::addXp(int amount) {
@@ -60,13 +89,21 @@ void PlanarPlayer::levelUp() {
   setMaxHp(getMaxHp() + stats.hpPerLevel);
   heal(stats.hpPerLevel);
 
-  if (getBaseMoveSpeed() < stats.maxSpeed) {
-    setBaseMoveSpeed(std::min(getBaseMoveSpeed() + stats.speedPerLevel, stats.maxSpeed));
+  if (normalMoveSpeed < stats.maxSpeed) {
+    normalMoveSpeed = std::min(normalMoveSpeed + stats.speedPerLevel, stats.maxSpeed);
+    syncMoveSpeed();
   }
 
   if (primaryAttack) {
     primaryAttack->setDamage(primaryAttack->getDamage() + stats.damagePerLevel);
   }
+}
+
+void PlanarPlayer::syncMoveSpeed() {
+  const float factor = (attackSlowTimer > 0.0f)
+                           ? GameplayConfig::planarPlayerAttackSlowFactor
+                           : 1.0f;
+  setBaseMoveSpeed(normalMoveSpeed * factor);
 }
 
 void PlanarPlayer::grantRosaryOnLevelUp() {
