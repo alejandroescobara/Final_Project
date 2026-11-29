@@ -13,10 +13,16 @@ class PlanarPlayer final : public Player {
 
     float normalMoveSpeed;
     float attackSlowTimer = 0.0f;
+    float healthRegenRate = 0.0f;
+    float regenAccumulator = 0.0f;
 
     void levelUp();
     void grantRosaryOnLevelUp();
     void syncMoveSpeed();
+    void updateHealthRegeneration(float dt);
+
+  protected:
+    void onSuccessfulParry() override;
 
   public:
     explicit PlanarPlayer(QVector2D initialPosition);
@@ -27,12 +33,11 @@ class PlanarPlayer final : public Player {
     bool addXp(int amount);
     void startAttackSlow();
 
-    // METODOS TRIVIALES
-
     int getLevel() const { return level; }
     int getXp() const { return xp; }
     int getXpToNextLevel() const { return xpToNextLevel; }
-    float getRosaryRemainingTime() const;
+    int getRosaryLevel() const;
+    float getHealthRegenRate() const { return healthRegenRate; }
 
     bool isAttacking() const { return attackSlowTimer > 0.0f; }
     float getAttackSlowRemaining() const { return attackSlowTimer; }

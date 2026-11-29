@@ -78,7 +78,6 @@ inline constexpr float planarPlayerAttackAngle = 110.0f;
 inline constexpr int planarBaseXpToLevel = 50;
 inline constexpr int planarXpPerLevel = 25;
 inline constexpr int level1RosaryDropChancePercent = 50;
-inline constexpr float level1RosaryDuration = 10.0f;
 inline constexpr float level1RosaryRegenPerSecond = 1.0f;
 
 inline constexpr float planarPlayerAttackSlowDuration = 0.25f;
@@ -170,7 +169,3 @@ inline constexpr float level1DoppelRespawnDelay = 2.5f;
 inline constexpr float level1DrunkDuration = 30.0f;
 inline constexpr float level1DrunkResponsiveness = 3.0f;
 } 
-
-
-
-

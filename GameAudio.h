@@ -36,4 +36,5 @@ class GameAudio final {
 
     void playDamage();
     void playAttack();
+    static void playSharedParrySuccess();
 };

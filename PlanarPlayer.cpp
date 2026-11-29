@@ -35,6 +35,10 @@ PlanarPlayer::PlanarPlayer(QVector2D initialPosition)
       GameplayConfig::meleeKnockback));
 }
 
+void PlanarPlayer::onSuccessfulParry() {
+  GameAudio::playSharedParrySuccess();
+}
+
 void PlanarPlayer::update(float dt, const std::vector<Character*>& worldCharacters) {
   if (attackSlowTimer > 0.0f && dt > 0.0f) {
     attackSlowTimer = std::max(0.0f, attackSlowTimer - dt);
@@ -44,6 +48,7 @@ void PlanarPlayer::update(float dt, const std::vector<Character*>& worldCharacte
   }
 
   Player::update(dt, worldCharacters);
+  if (getIsActive() && dt > 0.0f) updateHealthRegeneration(dt);
 }
 
 bool PlanarPlayer::executeRoll(QVector2D dir) {
@@ -112,22 +117,21 @@ void PlanarPlayer::grantRosaryOnLevelUp() {
     return;
   }
 
-  for (const auto& item : getEquippedItems()) {
-    if (auto* rosary = dynamic_cast<Rosary*>(item.get())) {
-      rosary->refreshDuration(GameplayConfig::level1RosaryDuration);
-      return;
-    }
-  }
-
-  equipItem(std::make_unique<Rosary>(GameplayConfig::level1RosaryRegenPerSecond,
-                                     GameplayConfig::level1RosaryDuration));
+  addItemToInventory(std::make_unique<Rosary>());
+  healthRegenRate += GameplayConfig::level1RosaryRegenPerSecond;
 }
 
-float PlanarPlayer::getRosaryRemainingTime() const {
-  for (const auto& item : getEquippedItems()) {
-    if (const auto* rosary = dynamic_cast<const Rosary*>(item.get())) {
-      return rosary->getRemainingDuration();
-    }
+int PlanarPlayer::getRosaryLevel() const {
+  return getInventoryItemLevel(ItemType::Rosary);
+}
+
+void PlanarPlayer::updateHealthRegeneration(float dt) {
+  if (healthRegenRate <= 0.0f || getHp() >= getMaxHp()) return;
+
+  regenAccumulator += healthRegenRate * dt;
+  if (regenAccumulator >= 1.0f) {
+    const int healAmount = static_cast<int>(regenAccumulator);
+    regenAccumulator -= static_cast<float>(healAmount);
+    heal(healAmount);
   }
-  return 0.0f;
 }

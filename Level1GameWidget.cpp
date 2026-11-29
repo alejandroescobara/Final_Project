@@ -74,10 +74,18 @@ namespace {
       if (row >= 4 && row <= 7) {
         flip = (row == 5 || row == 7) && axis == 3;
       }
+    } else if (moving && movement.y() > 0.0f &&
+               std::abs(movement.x()) >= std::abs(movement.y()) * 0.35f) {
+      row = 10;
+      column = static_cast<int>(animationTime * 8.0f) % 3;
+      flip = movement.x() < 0.0f;
     } else if (moving && axis >= 2) {
       row = 1;
-      column = static_cast<int>(animationTime * 9.0f) % 5;
+      column = static_cast<int>(animationTime * 9.0f) % 3;
       flip = axis == 3;
+    } else if (moving && axis == 0) {
+      row = 9;
+      column = static_cast<int>(animationTime * 8.0f) % 3;
     } else if (moving && axis == 1) {
       row = 2;
       column = static_cast<int>(animationTime * 7.0f) % 3;
@@ -458,16 +466,16 @@ void Level1GameWidget::drawHud(QPainter& painter) const {
                        .arg(GameplayConfig::level1DoppelsForBoss)
                        .arg(world.getErrants().size()));
 
-  const float rosaryRemaining = player.getRosaryRemainingTime();
-  if (rosaryRemaining > 0.0f) {
+  const int rosaryLevel = player.getRosaryLevel();
+  if (rosaryLevel > 0) {
     const QRectF banner(width() * 0.5 - 150.0, 54.0, 300.0, 30.0);
     painter.fillRect(banner, QColor(106, 79, 31, 220));
     painter.setPen(QColor(255, 235, 170));
     painter.drawText(banner, Qt::AlignCenter,
-                     QStringLiteral("ROSARIO · Regeneración %1 s")
-                         .arg(rosaryRemaining, 0, 'f', 1));
+                     QStringLiteral("ROSARIO Nv. %1 · +%2 vida/s")
+                         .arg(rosaryLevel)
+                         .arg(player.getHealthRegenRate(), 0, 'f', 1));
   }
-
   // Aviso de estado borracho o portal desbloqueado
   if (world.isPlayerDrunk()) {
     const QRectF banner(width() * 0.5 - 150.0, 16.0, 300.0, 32.0);
@@ -621,7 +629,3 @@ void Level1GameWidget::focusOutEvent(QFocusEvent* event) {
   clearInputState();
   QWidget::focusOutEvent(event);
 }
-
-
-
-

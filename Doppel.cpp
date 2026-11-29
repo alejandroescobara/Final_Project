@@ -7,6 +7,7 @@
 
 #include "ArcAttack.h"
 #include "GameplayConfig.h"
+#include "GameAudio.h"
 #include "PhysicsMotor.h"
 #include "PlanarPhysicsMotor.h"
 #include "Player.h"
@@ -185,6 +186,7 @@ bool Doppel::takeDamage(int amount, Character* attacker, bool parryable) {
   if (!isActive || amount <= 0) return false;
 
   if (parryable && parry.tryDeflect(*this, attacker)) {
+    GameAudio::playSharedParrySuccess();
     pendingReward += REWARD_PARRY_SUCCESS;
     return false;
   }

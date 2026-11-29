@@ -2,39 +2,37 @@
 
 #include <QString>
 
-class Player;
+enum class ItemType {
+  Rosary
+};
 
 class Item {
   private:
     QString name;
     QString description;
+
   public:
     Item(QString name, QString description = "");
     virtual ~Item() = default;
 
-    virtual void onEquip(Player& player) = 0;
-    virtual void onRemove(Player& /*player*/) {}
-    virtual void update(Player& /*player*/, float /*dt*/) {}
-    virtual bool isExpired() const { return false; }
-    virtual float getRemainingDuration() const { return -1.0f; }
+    virtual ItemType getType() const = 0;
+    virtual bool isStackable() const { return false; }
+    virtual int getLevel() const { return 1; }
+    virtual void increaseLevel() {}
 
     const QString& getName() const { return name; }
     const QString& getDescription() const { return description; }
 };
 
-class Rosary: public Item {
+class Rosary final : public Item {
   private:
-    float regenBonus;
-    float duration;
-    float remainingDuration;
+    int level = 1;
 
   public:
-    explicit Rosary(float regenBonus = 1.0f, float duration = 0.0f);
+    Rosary();
 
-    void onEquip(Player& player) override;
-    void onRemove(Player& player) override;
-    void update(Player& player, float dt) override;
-    bool isExpired() const override;
-    float getRemainingDuration() const override;
-    void refreshDuration(float newDuration);
+    ItemType getType() const override { return ItemType::Rosary; }
+    bool isStackable() const override { return true; }
+    int getLevel() const override { return level; }
+    void increaseLevel() override { ++level; }
 };

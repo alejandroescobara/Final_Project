@@ -1,9 +1,7 @@
 #include "Player.h"
 
-#include <algorithm>
-#include <ranges>
+#include <utility>
 
-#include "Item.h"
 #include "PhysicsMotor.h"
 
 Player::Player(QVector2D initialPos, int maxHealth, float baseMoveSpeed, float weight,
@@ -21,34 +19,7 @@ void Player::update(float dt, const std::vector<Character*>& worldCharacters) {
 
   roll.update(*this, dt);
   parry.update(dt);
-
   Character::update(dt, worldCharacters);
-
-  for (auto item = equippedItems.begin(); item != equippedItems.end();) {
-    (*item)->update(*this, dt);
-    if ((*item)->isExpired()) {
-      (*item)->onRemove(*this);
-      item = equippedItems.erase(item);
-    } else {
-      ++item;
-    }
-  }
-
-  updateRegen(dt);
-}
-
-void Player::updateRegen(float dt) {
-  if (regenRate <= 0.0f || getHp() >= getMaxHp()) {
-    return;
-  }
-
-  regenAccumulator += regenRate * dt;
-
-  if (regenAccumulator >= 1.0f) {
-    const int healAmount = static_cast<int>(regenAccumulator);
-    regenAccumulator -= static_cast<float>(healAmount);
-    heal(healAmount);
-  }
 }
 
 bool Player::attack(QVector2D direction, const std::vector<Character*>& targets) {
@@ -63,6 +34,7 @@ bool Player::takeDamage(int amount, Character* attacker, bool parryable) {
   if (!isActive || amount <= 0) return false;
 
   if (parryable && parry.tryDeflect(*this, attacker)) {
+    onSuccessfulParry();
     return false;
   }
 
@@ -110,40 +82,22 @@ bool Player::executeRoll(QVector2D dir) {
   return false;
 }
 
-void Player::equipItem(std::unique_ptr<Item> item) {
+void Player::addItemToInventory(std::unique_ptr<Item> item) {
   if (!item) return;
 
-  item->onEquip(*this);
-  equippedItems.push_back(std::move(item));
-}
-
-void Player::removeItem(Item* item) {
-  if (!item) return;
-
-  auto it = std::ranges::find(equippedItems, item, &std::unique_ptr<Item>::get);
-  if (it == equippedItems.end()) {
-    return;
+  for (const auto& ownedItem : inventory) {
+    if (ownedItem->getType() == item->getType() && ownedItem->isStackable()) {
+      ownedItem->increaseLevel();
+      return;
+    }
   }
 
-  (*it)->onRemove(*this);
-  equippedItems.erase(it);
+  inventory.push_back(std::move(item));
 }
 
-void Player::removeItem(const QString& itemName) {
-  
-  auto it = std::ranges::find(equippedItems, itemName, &Item::getName);
-  
-  if (it == equippedItems.end()) {
-    return;
+int Player::getInventoryItemLevel(ItemType type) const {
+  for (const auto& item : inventory) {
+    if (item->getType() == type) return item->getLevel();
   }
-
-  (*it)->onRemove(*this);
-  equippedItems.erase(it);
-}
-
-void Player::setRegenRate(float newRegenRate) {
-  regenRate = std::max(0.0f, newRegenRate);
-  if (regenRate == 0.0f) {
-    regenAccumulator = 0.0f;
-  }
+  return 0;
 }

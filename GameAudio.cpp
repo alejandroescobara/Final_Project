@@ -44,6 +44,16 @@ void GameAudio::playDamage() {
   play(damageVoices, nextDamageVoice);
 }
 
+void GameAudio::playSharedParrySuccess() {
+  static std::array<Voice, voiceCount> voices;
+  static int nextVoice = 0;
+  static bool initialized = false;
+  if (!initialized) {
+    initializeVoices(voices, "qrc:/assets/otoniel_parry.mp3", 0.50f);
+    initialized = true;
+  }
+  play(voices, nextVoice);
+}
 void GameAudio::playAttack() {
   play(attackVoices, nextAttackVoice);
 }

@@ -2,10 +2,9 @@
 
 #include <QWidget>
 
-class QComboBox;
-class QStackedWidget;
-class Level1GameWidget;
-class Level2GameWidget;
+namespace Ui {
+class LevelManager;
+}
 
 enum class GameLevel { LevelOne, LevelTwo };
 
@@ -13,16 +12,12 @@ class LevelManager final : public QWidget {
   Q_OBJECT
 
   private:
-    QStackedWidget* pages;
-    QComboBox* difficultySelector = nullptr;
-    QWidget* menuPage;
-    Level1GameWidget* levelOnePage;
-    Level2GameWidget* levelTwoPage;
+    Ui::LevelManager* ui;
 
-    QWidget* createMenuPage();
     void launchLevel(GameLevel level);
     void showMenu();
 
   public:
     explicit LevelManager(QWidget* parent = nullptr);
+    ~LevelManager() override;
 };

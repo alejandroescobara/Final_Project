@@ -6,23 +6,20 @@
 
 #include "Character.h"
 #include "GameAudio.h"
+#include "Item.h"
 #include "Parry.h"
 #include "Roll.h"
 
-class Item;
 class PhysicsMotor;
 
 class Player : public Character {
   private:
-    std::vector<std::unique_ptr<Item>> equippedItems;
+    std::vector<std::unique_ptr<Item>> inventory;
     std::unique_ptr<GameAudio> gameAudio;
 
-    float regenRate = 0.0f;
-    float regenAccumulator = 0.0f;
-
-    void updateRegen(float dt);
-
   protected:
+    virtual void onSuccessfulParry() {}
+
     Roll roll;
     Parry parry;
 
@@ -47,12 +44,9 @@ class Player : public Character {
     virtual bool executeParry();
     virtual bool executeRoll(QVector2D dir);
 
-    void equipItem(std::unique_ptr<Item> item);
-    void removeItem(Item* item);
-    void removeItem(const QString& itemName);
-    
-    void setRegenRate(float newRegenRate);
-    float getRegenRate() const { return regenRate; }
+    void addItemToInventory(std::unique_ptr<Item> item);
+    int getInventoryItemLevel(ItemType type) const;
+    const std::vector<std::unique_ptr<Item>>& getInventory() const { return inventory; }
 
     bool isRolling() const { return roll.isActive(); }
     virtual bool isBlocking() const { return false; }
@@ -60,8 +54,4 @@ class Player : public Character {
     bool isParrying() const { return parry.isActive(); }
     bool isParryRecovering() const { return parry.isRecovering(); }
     bool isParryBusy() const { return parry.isBusy(); }
-
-    const std::vector<std::unique_ptr<Item>>& getEquippedItems() const {
-      return equippedItems;
-    }
 };

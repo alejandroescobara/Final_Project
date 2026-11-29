@@ -33,6 +33,7 @@ set(PROJECT_SOURCES
         Level1GameWidget.h Level1GameWidget.cpp
         Level2GameWidget.h Level2GameWidget.cpp
         LevelManager.h LevelManager.cpp
+        levelmanager.ui
         MarkovPredictor.h MarkovPredictor.cpp
         Parry.h Parry.cpp
         PhysicsMotor.h PhysicsMotor.cpp
