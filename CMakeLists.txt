@@ -32,8 +32,6 @@ set(PROJECT_SOURCES
         LateralPlayer.h LateralPlayer.cpp
         Level1GameWidget.h Level1GameWidget.cpp
         Level2GameWidget.h Level2GameWidget.cpp
-        LevelManager.h LevelManager.cpp
-        levelmanager.ui
         MarkovPredictor.h MarkovPredictor.cpp
         Parry.h Parry.cpp
         PhysicsMotor.h PhysicsMotor.cpp
@@ -78,6 +76,8 @@ else()
 endif()
 
 target_link_libraries(proyecto_final_info PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::Multimedia)
+
+target_include_directories(proyecto_final_info PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
 # If you are developing for iOS or macOS you should consider setting an

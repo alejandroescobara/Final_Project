@@ -19,5 +19,9 @@ public:
 
 private:
     Ui::MainWindow *ui;
+
+    void launchLevelOne();
+    void launchLevelTwo();
+    void showMenu();
 };
 #endif // MAINWINDOW_H

@@ -1,28 +1,239 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <ui version="4.0">
- <class>MainWindow</class>
- <widget class="QMainWindow" name="MainWindow">
-  <property name="geometry">
-   <rect><x>0</x><y>0</y><width>800</width><height>600</height></rect>
-  </property>
-  <property name="windowTitle"><string>El Camino del Errante</string></property>
-  <widget class="QWidget" name="centralwidget">
-   <layout class="QVBoxLayout" name="centralLayout">
-    <property name="leftMargin"><number>0</number></property>
-    <property name="topMargin"><number>0</number></property>
-    <property name="rightMargin"><number>0</number></property>
-    <property name="bottomMargin"><number>0</number></property>
-    <item><widget class="LevelManager" name="levelManager"/></item>
-   </layout>
+  <class>MainWindow</class>
+  <widget class="QMainWindow" name="MainWindow">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>800</width>
+        <height>600</height>
+      </rect>
+    </property>
+    <property name="windowTitle">
+      <string>El Camino del Errante</string>
+    </property>
+    <widget class="QWidget" name="centralwidget">
+      <layout class="QVBoxLayout" name="centralLayout">
+        <property name="leftMargin">
+          <number>0</number>
+        </property>
+        <property name="topMargin">
+          <number>0</number>
+        </property>
+        <property name="rightMargin">
+          <number>0</number>
+        </property>
+        <property name="bottomMargin">
+          <number>0</number>
+        </property>
+        <item>
+          <widget class="QStackedWidget" name="pages">
+            <widget class="QWidget" name="menuPage">
+              <property name="styleSheet">
+                <string notr="true">background:#211d1b; color:#f5e9d1;</string>
+              </property>
+              <layout class="QVBoxLayout" name="menuLayout">
+                <property name="spacing">
+                  <number>18</number>
+                </property>
+                <property name="leftMargin">
+                  <number>120</number>
+                </property>
+                <property name="topMargin">
+                  <number>70</number>
+                </property>
+                <property name="rightMargin">
+                  <number>120</number>
+                </property>
+                <property name="bottomMargin">
+                  <number>70</number>
+                </property>
+                <item>
+                  <spacer name="topSpacer">
+                    <property name="orientation">
+                      <enum>Qt::Vertical</enum>
+                    </property>
+                    <property name="sizeType">
+                      <enum>QSizePolicy::Expanding</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                      <size>
+                        <width>0</width>
+                        <height>0</height>
+                      </size>
+                    </property>
+                  </spacer>
+                </item>
+                <item>
+                  <widget class="QLabel" name="title">
+                    <property name="text">
+                      <string>EL CAMINO DEL ERRANTE</string>
+                    </property>
+                    <property name="alignment">
+                      <set>Qt::AlignCenter</set>
+                    </property>
+                    <property name="styleSheet">
+                      <string notr="true">font-size:34px; font-weight:700; color:#e7c783;</string>
+                    </property>
+                  </widget>
+                </item>
+                <item>
+                  <widget class="QLabel" name="subtitle">
+                    <property name="text">
+                      <string>Selecciona un nivel</string>
+                    </property>
+                    <property name="alignment">
+                      <set>Qt::AlignCenter</set>
+                    </property>
+                    <property name="styleSheet">
+                      <string notr="true">font-size:18px;</string>
+                    </property>
+                  </widget>
+                </item>
+                <item>
+                  <spacer name="titleButtonSpacing">
+                    <property name="orientation">
+                      <enum>Qt::Vertical</enum>
+                    </property>
+                    <property name="sizeType">
+                      <enum>QSizePolicy::Fixed</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                      <size>
+                        <width>20</width>
+                        <height>20</height>
+                      </size>
+                    </property>
+                  </spacer>
+                </item>
+                <item>
+                  <widget class="QPushButton" name="levelOneButton">
+                    <property name="text">
+                      <string>Nivel 1 · Vista en plano</string>
+                    </property>
+                    <property name="styleSheet">
+                      <string notr="true">QPushButton{background:#70432f;color:#fff3df;border:2px solid #c3995d;border-radius:8px;padding:14px;font-size:18px;}QPushButton:hover{background:#8c5638;}</string>
+                    </property>
+                  </widget>
+                </item>
+                <item>
+                  <widget class="QPushButton" name="levelTwoButton">
+                    <property name="text">
+                      <string>Nivel 2 · Silbón y Tureco</string>
+                    </property>
+                    <property name="styleSheet">
+                      <string notr="true">QPushButton{background:#70432f;color:#fff3df;border:2px solid #c3995d;border-radius:8px;padding:14px;font-size:18px;}QPushButton:hover{background:#8c5638;}</string>
+                    </property>
+                  </widget>
+                </item>
+                <item>
+                  <spacer name="difficultySpacing">
+                    <property name="orientation">
+                      <enum>Qt::Vertical</enum>
+                    </property>
+                    <property name="sizeType">
+                      <enum>QSizePolicy::Fixed</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                      <size>
+                        <width>20</width>
+                        <height>8</height>
+                      </size>
+                    </property>
+                  </spacer>
+                </item>
+                <item>
+                  <widget class="QLabel" name="difficultyLabel">
+                    <property name="text">
+                      <string>Dificultad (solo afecta al Nivel 2)</string>
+                    </property>
+                    <property name="alignment">
+                      <set>Qt::AlignCenter</set>
+                    </property>
+                  </widget>
+                </item>
+                <item>
+                  <widget class="QComboBox" name="difficultySelector">
+                    <property name="styleSheet">
+                      <string notr="true">QComboBox{background:#3a3029;color:#fff3df;border:1px solid #c3995d;border-radius:6px;padding:8px;font-size:16px;}QComboBox QAbstractItemView{background:#3a3029;color:#fff3df;selection-background-color:#70432f;}</string>
+                    </property>
+                    <item>
+                      <property name="text">
+                        <string>Fácil</string>
+                      </property>
+                    </item>
+                    <item>
+                      <property name="text">
+                        <string>Difícil</string>
+                      </property>
+                    </item>
+                  </widget>
+                </item>
+                <item>
+                  <widget class="QLabel" name="note">
+                    <property name="text">
+                      <string>Nivel 1: sobrevive al efecto ebrio, derrota 5 Doppels y cruza el borde superior.\nNivel 2: enfrentamiento lateral contra el Silbón y el Tureco.</string>
+                    </property>
+                    <property name="alignment">
+                      <set>Qt::AlignCenter</set>
+                    </property>
+                    <property name="wordWrap">
+                      <bool>true</bool>
+                    </property>
+                    <property name="styleSheet">
+                      <string notr="true">color:#c9bca8;font-size:14px;</string>
+                    </property>
+                  </widget>
+                </item>
+                <item>
+                  <spacer name="bottomSpacer">
+                    <property name="orientation">
+                      <enum>Qt::Vertical</enum>
+                    </property>
+                    <property name="sizeType">
+                      <enum>QSizePolicy::Expanding</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                      <size>
+                        <width>0</width>
+                        <height>0</height>
+                      </size>
+                    </property>
+                  </spacer>
+                </item>
+              </layout>
+            </widget>
+            <widget class="Level1GameWidget" name="levelOnePage" />
+            <widget class="Level2GameWidget" name="levelTwoPage" />
+          </widget>
+        </item>
+      </layout>
+    </widget>
+    <widget class="QMenuBar" name="menubar">
+      <property name="geometry">
+        <rect>
+          <x>0</x>
+          <y>0</y>
+          <width>800</width>
+          <height>25</height>
+        </rect>
+      </property>
+    </widget>
+    <widget class="QStatusBar" name="statusbar" />
   </widget>
-  <widget class="QMenuBar" name="menubar">
-   <property name="geometry"><rect><x>0</x><y>0</y><width>800</width><height>25</height></rect></property>
-  </widget>
-  <widget class="QStatusBar" name="statusbar"/>
- </widget>
- <customwidgets>
-  <customwidget><class>LevelManager</class><extends>QWidget</extends><header>LevelManager.h</header></customwidget>
- </customwidgets>
- <resources/>
- <connections/>
+  <customwidgets>
+    <customwidget>
+      <class>Level1GameWidget</class>
+      <extends>QWidget</extends>
+      <header>Level1GameWidget.h</header>
+    </customwidget>
+    <customwidget>
+      <class>Level2GameWidget</class>
+      <extends>QWidget</extends>
+      <header>Level2GameWidget.h</header>
+    </customwidget>
+  </customwidgets>
+  <resources />
+  <connections />
 </ui>

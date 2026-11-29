@@ -44,3 +44,6 @@ qrc_*.cpp
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# notas
+IMPLEMENTATION_NOTES.md
