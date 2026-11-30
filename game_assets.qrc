@@ -11,5 +11,6 @@
     <file alias="player_damage.mp3">assets/sounds/player_damage.mp3</file>
     <file alias="player_attack.mp3">assets/sounds/player_attack.mp3</file>
     <file alias="otoniel_parry.mp3">assets/sounds/otoniel_parry.mp3</file>
+    <file alias="final_song.mp3">assets/sounds/final_song.mp3</file>
   </qresource>
 </RCC>

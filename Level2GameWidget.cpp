@@ -54,8 +54,13 @@ void Level2GameWidget::setDifficulty(Level2Difficulty newDifficulty) {
 }
 
 void Level2GameWidget::setPaused(bool paused) {
-  if (paused) timer.stop();
-  else if (!timer.isActive()) timer.start();
+  if (paused) {
+    timer.stop();
+    if (player) player->stopBackgroundMusic();
+  } else {
+    if (player) player->startBackgroundMusic();
+    if (!timer.isActive()) timer.start();
+  }
 }
 
 void Level2GameWidget::restartLevel() {

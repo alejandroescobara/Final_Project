@@ -14,6 +14,14 @@ Player::Player(QVector2D initialPos, int maxHealth, float baseMoveSpeed, float w
 
 Player::~Player() = default;
 
+void Player::startBackgroundMusic() {
+  if (gameAudio) gameAudio->playBackgroundMusic();
+}
+
+void Player::stopBackgroundMusic() {
+  if (gameAudio) gameAudio->stopBackgroundMusic();
+}
+
 void Player::update(float dt, const std::vector<Character*>& worldCharacters) {
   if (!isActive || dt <= 0.0f) return;
 

@@ -36,6 +36,8 @@ class Player : public Character {
 
     void update(float dt, const std::vector<Character*>& worldCharacters = {}) override;
     bool attack(QVector2D direction, const std::vector<Character*>& targets);
+    void startBackgroundMusic();
+    void stopBackgroundMusic();
     bool takeDamage(int amount,
                     Character* attacker = nullptr,
                     bool parryable = true) override;

@@ -22,6 +22,7 @@ class GameAudio final {
     static constexpr int voiceCount = 4;
     std::array<Voice, voiceCount> damageVoices;
     std::array<Voice, voiceCount> attackVoices;
+    Voice backgroundMusic;
     int nextDamageVoice = 0;
     int nextAttackVoice = 0;
 
@@ -36,5 +37,7 @@ class GameAudio final {
 
     void playDamage();
     void playAttack();
+    void playBackgroundMusic();
+    void stopBackgroundMusic();
     static void playSharedParrySuccess();
 };

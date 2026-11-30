@@ -349,6 +349,58 @@ void Level1GameWidget::drawWorld(QPainter& painter, QPointF cameraOrigin) const 
     const Attack* doppelAttack = doppel->getPrimaryAttack();
     const bool attackPose = doppelAttack && doppelAttack->getCooldownTimer() > 0.0f &&
                             doppelAttack->getCooldown() - doppelAttack->getCooldownTimer() < ACTION_SPRITE_DURATION;
+    const float doppelAttackElapsed = doppelAttack
+        ? doppelAttack->getCooldown() - doppelAttack->getCooldownTimer()
+        : 0.0f;
+    if (attackPose && doppelAttackElapsed < ATTACK_FLASH_DURATION) {
+      const qreal reach = GameplayConfig::doppel.attackRange;
+      const qreal fade = std::clamp(
+          1.0 - doppelAttackElapsed / ATTACK_FLASH_DURATION, 0.0, 1.0);
+
+      QPainterPath crescent;
+      crescent.moveTo(reach * 0.32, -reach * 0.24);
+      crescent.cubicTo(reach * 0.48, -reach * 0.68,
+                       reach * 0.91, -reach * 0.60,
+                       reach, 0.0);
+      crescent.cubicTo(reach * 0.91, reach * 0.60,
+                       reach * 0.48, reach * 0.68,
+                       reach * 0.32, reach * 0.24);
+      crescent.cubicTo(reach * 0.51, reach * 0.13,
+                       reach * 0.58, -reach * 0.13,
+                       reach * 0.32, -reach * 0.24);
+      crescent.closeSubpath();
+
+      painter.save();
+      painter.translate(pos);
+      const QVector2D attackDirection = doppel->getFacingVector();
+      painter.rotate(qRadiansToDegrees(
+          std::atan2(attackDirection.y(), attackDirection.x())));
+      painter.setOpacity(0.55 * fade);
+
+      QLinearGradient glow(0.0, -reach * 0.45, reach, reach * 0.45);
+      glow.setColorAt(0.0, QColor(194, 237, 255, 205));
+      glow.setColorAt(0.48, QColor(93, 174, 255, 185));
+      glow.setColorAt(1.0, QColor(54, 105, 225, 170));
+      painter.setBrush(glow);
+      painter.setPen(QPen(QColor(35, 72, 155, 190), 2.5, Qt::SolidLine,
+                          Qt::RoundCap, Qt::RoundJoin));
+      painter.drawPath(crescent);
+
+      QPainterPath highlight;
+      highlight.moveTo(reach * 0.34, -reach * 0.22);
+      highlight.cubicTo(reach * 0.50, -reach * 0.60,
+                        reach * 0.87, -reach * 0.52,
+                        reach * 0.94, 0.0);
+      highlight.cubicTo(reach * 0.87, reach * 0.52,
+                        reach * 0.50, reach * 0.60,
+                        reach * 0.34, reach * 0.22);
+      painter.setBrush(Qt::NoBrush);
+      painter.setPen(QPen(QColor(216, 244, 255, 220), 2.0, Qt::SolidLine,
+                          Qt::RoundCap, Qt::RoundJoin));
+      painter.drawPath(highlight);
+      painter.restore();
+    }
+
     const int doppelActionRow = doppel->isRolling() ? 3 :
                                 doppel->isParrying() ? 8 :
                                 attackPose ? attackSpriteRow(doppel->getFacingVector()) : -1;

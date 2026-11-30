@@ -12,6 +12,20 @@
 GameAudio::GameAudio() {
   initializeVoices(damageVoices, "qrc:/assets/player_damage.mp3", 0.60f);
   initializeVoices(attackVoices, "qrc:/assets/player_attack.mp3", 0.48f);
+
+  backgroundMusic.player = std::make_unique<QMediaPlayer>();
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+  backgroundMusic.output = std::make_unique<QAudioOutput>();
+  backgroundMusic.output->setVolume(0.32f);
+  backgroundMusic.player->setAudioOutput(backgroundMusic.output.get());
+  backgroundMusic.player->setSource(
+      QUrl(QStringLiteral("qrc:/assets/final_song.mp3")));
+#else
+  backgroundMusic.player->setVolume(32);
+  backgroundMusic.player->setMedia(
+      QMediaContent(QUrl(QStringLiteral("qrc:/assets/final_song.mp3"))));
+#endif
+  backgroundMusic.player->setLoops(QMediaPlayer::Infinite);
 }
 
 GameAudio::~GameAudio() = default;
@@ -56,4 +70,16 @@ void GameAudio::playSharedParrySuccess() {
 }
 void GameAudio::playAttack() {
   play(attackVoices, nextAttackVoice);
+}
+
+void GameAudio::playBackgroundMusic() {
+  if (backgroundMusic.player) {
+    backgroundMusic.player->play();
+  }
+}
+
+void GameAudio::stopBackgroundMusic() {
+  if (backgroundMusic.player) {
+    backgroundMusic.player->stop();
+  }
 }
